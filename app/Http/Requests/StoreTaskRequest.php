@@ -12,7 +12,7 @@ class StoreTaskRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,18 @@ class StoreTaskRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status' => ['sometimes', 'in:pendente,em_andamento,concluida'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'O título da tarefa é obrigatório.',
+            'title.max' => 'O título deve ter no máximo 255 caracteres.',
+            'status.in' => 'O status informado é inválido.',
         ];
     }
 }

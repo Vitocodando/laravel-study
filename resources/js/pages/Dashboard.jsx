@@ -43,8 +43,22 @@ export default function Dashboard() {
             <nav className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex justify-between h-16">
-                        <div className="flex items-center">
+                        <div className="flex items-center space-x-6">
                             <h1 className="text-xl font-bold text-gray-900 dark:text-white">Dashboard</h1>
+                            <div className="flex space-x-2">
+                                <Link
+                                    to="/dashboard"
+                                    className="px-3 py-1.5 text-sm font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 rounded-md"
+                                >
+                                    Dashboard
+                                </Link>
+                                <Link
+                                    to="/tasks"
+                                    className="px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white rounded-md"
+                                >
+                                    Tarefas
+                                </Link>
+                            </div>
                         </div>
                         <div className="flex items-center space-x-4">
                             <span className="text-sm text-gray-700 dark:text-gray-300">
@@ -108,6 +122,12 @@ export default function Dashboard() {
                     <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 border border-gray-200 dark:border-gray-700">
                         <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">Ações Rápidas</h3>
                         <div className="space-y-2">
+                            <Link
+                                to="/tasks"
+                                className="block w-full px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-md hover:bg-indigo-700 transition-colors text-left"
+                            >
+                                Gerenciar Tarefas
+                            </Link>
                             <button
                                 onClick={() => api.get('/me').then(r => console.log(r.data))}
                                 className="w-full px-4 py-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 rounded-md hover:bg-indigo-100 dark:hover:bg-indigo-900/30 transition-colors text-left"
